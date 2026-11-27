@@ -1,5 +1,7 @@
 # 飞牛下载助手 · fnOS Download
 
+[![test](https://github.com/ntzlh/fnos-download-extension/actions/workflows/test.yml/badge.svg)](https://github.com/ntzlh/fnos-download-extension/actions/workflows/test.yml)
+
 把浏览器里的网页链接、磁力链接、ed2k 链接一键发送到**局域网内飞牛 fnOS 自带的「下载」**，并直接保存到你指定的目录。交互方式类似群晖的 *Download Station* 浏览器插件，但走的是飞牛原生的 WebSocket API，不需要在 NAS 上装任何额外服务。
 
 ![icon](icons/icon128.png)
