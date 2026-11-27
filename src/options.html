@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>飞牛下载助手 · 设置</title>
+    <link rel="stylesheet" href="ui/base.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <div class="head-brand">
+          <img class="head-logo" src="../icons/icon128.png" alt="" />
+          <div>
+            <h1>飞牛下载助手</h1>
+            <p>把浏览器里的链接发送到局域网内的飞牛 fnOS 下载中心</p>
+          </div>
+        </div>
+        <span id="version" class="version"></span>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>连接飞牛 NAS</h2>
+          <span id="connBadge" class="chip">未测试</span>
+        </div>
+        <div class="panel-body">
+          <form id="connForm" class="form-grid" autocomplete="off">
+            <div class="field span-2">
+              <label class="label" for="host">地址</label>
+              <div class="row">
+                <select id="scheme" class="select scheme-select" aria-label="协议">
+                  <option value="http">http</option>
+                  <option value="https">https</option>
+                </select>
+                <input
+                  id="host"
+                  class="input"
+                  type="text"
+                  placeholder="192.168.1.4 或 nas.local"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <span class="port-sep">:</span>
+                <input
+                  id="port"
+                  class="input port-input"
+                  type="number"
+                  min="1"
+                  max="65535"
+                  inputmode="numeric"
+                  aria-label="端口"
+                />
+              </div>
+              <p class="hint">默认 HTTP 端口 5666，HTTPS 端口 5667。也可以直接把完整地址粘贴到「地址」里。</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="username">用户名</label>
+              <input id="username" class="input" type="text" autocomplete="username" placeholder="飞牛账号" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="password">密码</label>
+              <input
+                id="password"
+                class="input"
+                type="password"
+                autocomplete="current-password"
+                placeholder="留空表示不修改"
+              />
+              <p class="hint" id="passwordHint">仅保存在本机浏览器，用于自动登录。</p>
+            </div>
+
+            <label class="check-row span-2">
+              <input id="rememberPassword" type="checkbox" />
+              <span>记住密码（保存在本机浏览器；不勾选则仅当前浏览器会话有效）</span>
+            </label>
+          </form>
+
+          <div class="actions">
+            <button id="testButton" class="btn" type="button">
+              <span data-icon="refresh" data-size="15"></span>
+              测试连接
+            </button>
+            <button id="saveButton" class="btn primary" type="button">
+              <span data-icon="check" data-size="15"></span>
+              保存设置
+            </button>
+            <button id="clearAuthButton" class="btn ghost" type="button">清除登录状态</button>
+          </div>
+
+          <div id="testResult" class="test-result" hidden></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>下载</h2>
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label class="label" for="saveDir">默认保存目录</label>
+            <div class="row">
+              <input id="saveDir" class="input mono" type="text" placeholder="/vol1/1000/downloads" spellcheck="false" />
+              <button id="browseButton" class="btn" type="button">
+                <span data-icon="folder" data-size="15"></span>
+                浏览
+              </button>
+            </div>
+            <p class="hint">发送链接时默认下载到这个目录；在插件弹窗里也可以临时更改。</p>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>
+                <strong>发送后显示系统通知</strong>
+                <small>发送成功或失败时通过 Chrome 通知提醒。</small>
+              </span>
+              <input id="notify" type="checkbox" class="switch" />
+            </label>
+            <label class="toggle-row">
+              <span>
+                <strong>显示右键菜单</strong>
+                <small>在链接、页面和选中文字上添加「发送到飞牛下载」。</small>
+              </span>
+              <input id="addContextMenu" type="checkbox" class="switch" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>诊断日志</h2>
+          <div class="row">
+            <button id="refreshLogs" class="btn ghost small" type="button">刷新</button>
+            <button id="copyLogs" class="btn ghost small" type="button">复制</button>
+            <button id="clearLogs" class="btn ghost small" type="button">清空</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p class="hint">
+            记录插件与飞牛之间的 WebSocket 通信（密码不会出现在日志中）。连接失败时可复制这些内容用于排查。
+          </p>
+          <pre id="logView" class="log-view">暂无日志</pre>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>本插件只连接你配置的局域网飞牛 NAS，不会上传任何数据到第三方。</span>
+        <span id="footVersion"></span>
+      </footer>
+    </div>
+
+    <div id="dirModal" class="modal" role="dialog" aria-modal="true" aria-label="选择保存目录">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <span class="modal-title">选择默认保存目录</span>
+          <button id="dirClose" class="icon-btn" type="button" title="关闭">
+            <span data-icon="close" data-size="16"></span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="dirBrowser"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

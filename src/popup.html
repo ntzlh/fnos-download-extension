@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>飞牛下载</title>
+    <link rel="stylesheet" href="ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <img class="logo" src="../icons/icon48.png" alt="" />
+        <div class="brand-text">
+          <h1>飞牛下载</h1>
+          <p id="connText">正在连接飞牛…</p>
+        </div>
+        <span id="connDot" class="dot" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section id="setupCard" class="setup" hidden>
+      <div class="setup-icon" data-icon="nas" data-size="26"></div>
+      <h2>先连接你的飞牛 NAS</h2>
+      <p>填写局域网地址与账号后，即可把网页上的链接、磁力链接一键发送到飞牛「下载」。</p>
+      <button id="setupButton" class="btn primary block" type="button">打开设置</button>
+    </section>
+
+    <main id="main" class="pane" hidden>
+      <div id="banner" class="banner" hidden>
+        <span class="banner-icon" data-icon="alert" data-size="16"></span>
+        <p id="bannerText"></p>
+        <button id="bannerAction" class="btn banner-btn" type="button" hidden></button>
+      </div>
+
+      <section class="card page-card">
+        <div class="page-row">
+          <span class="page-icon" data-icon="link" data-size="16"></span>
+          <div class="page-meta">
+            <p id="pageTitle" class="page-title">当前页面</p>
+            <p id="pageUrl" class="page-url"></p>
+          </div>
+        </div>
+        <button id="sendPage" class="btn primary block send-page" type="button">
+          <span data-icon="download" data-size="16"></span>
+          <span id="sendPageLabel">发送本页到飞牛</span>
+        </button>
+      </section>
+
+      <section class="card card-pad send-card">
+        <div class="label-row">
+          <span class="label">保存到</span>
+          <button id="changeDir" class="link-btn" type="button">更改目录</button>
+        </div>
+        <button id="dirButton" class="dir-button" type="button">
+          <span class="dir-button-icon" data-icon="folder" data-size="17"></span>
+          <span id="dirPath" class="dir-path">加载中…</span>
+          <span class="dir-button-chevron" data-icon="chevronDown" data-size="14"></span>
+        </button>
+
+        <div class="label-row link-label">
+          <span class="label">发送链接</span>
+        </div>
+        <div class="link-row">
+          <input
+            id="urlInput"
+            class="input"
+            type="text"
+            placeholder="粘贴 http / magnet / ed2k 链接"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button id="sendUrl" class="btn primary" type="button">发送</button>
+        </div>
+      </section>
+
+      <section class="card tasks-card">
+        <div class="section-head">
+          <h2>最近任务</h2>
+          <span id="taskCount" class="task-count"></span>
+          <button id="refreshTasks" class="icon-btn" type="button" title="刷新任务">
+            <span data-icon="refresh" data-size="15"></span>
+          </button>
+        </div>
+        <div id="taskList" class="task-list">
+          <div class="task-skeleton">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <button id="openNas" class="link-btn" type="button">打开飞牛</button>
+      <span class="foot-dot">·</span>
+      <button id="openOptions" class="link-btn" type="button">设置</button>
+      <span class="grow"></span>
+      <span class="foot-brand">fnOS</span>
+    </footer>
+
+    <div id="dirModal" class="modal" role="dialog" aria-modal="true" aria-label="选择保存目录">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <span class="modal-title">选择保存目录</span>
+          <button id="dirClose" class="icon-btn" type="button" title="关闭">
+            <span data-icon="close" data-size="16"></span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="dirBrowser"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pwdModal" class="modal" role="dialog" aria-modal="true" aria-label="登录飞牛">
+      <div class="modal-sheet pwd-sheet">
+        <div class="modal-head">
+          <span class="modal-title">需要登录飞牛</span>
+          <button id="pwdClose" class="icon-btn" type="button" title="关闭">
+            <span data-icon="close" data-size="16"></span>
+          </button>
+        </div>
+        <form id="pwdForm" class="pwd-body">
+          <p id="pwdHint" class="pwd-hint">请输入飞牛账号密码以继续。</p>
+          <label class="label" for="pwdInput">密码</label>
+          <input id="pwdInput" class="input" type="password" autocomplete="current-password" placeholder="飞牛账号密码" />
+          <label class="check-row">
+            <input id="pwdRemember" type="checkbox" checked />
+            <span>记住密码（保存在本机浏览器）</span>
+          </label>
+          <button id="pwdSubmit" class="btn primary block" type="submit">登录并继续</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,359 @@
+html {
+  background: #f3f6fb;
+}
+
+body {
+  background:
+    radial-gradient(1100px 480px at 50% -240px, rgba(37, 99, 235, 0.14), transparent 70%),
+    #f3f6fb;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 30px 20px 54px;
+}
+
+/* ------------------------------------------------------------------ header --- */
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.head-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+}
+
+.head-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.page-head h1 {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+.page-head p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.version {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ panels --- */
+
+.panel {
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fbfcfe, #fff);
+}
+
+.panel-head h2 {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.panel-body {
+  padding: 18px 20px 20px;
+}
+
+/* -------------------------------------------------------------------- form --- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 16px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.scheme-select {
+  width: 94px;
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+.port-sep {
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.port-input {
+  width: 92px;
+  flex: 0 0 auto;
+}
+
+.mono {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--brand);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.actions .btn.ghost {
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------- test result --- */
+
+.test-result {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  background: var(--ok-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #14532d;
+}
+
+.test-result.error {
+  border-color: rgba(220, 38, 38, 0.22);
+  background: var(--danger-soft);
+  color: #7f1d1d;
+}
+
+.test-result strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+
+.test-result dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+}
+
+.test-result dt {
+  color: rgba(20, 83, 45, 0.65);
+}
+
+.test-result.error dt {
+  color: rgba(127, 29, 29, 0.65);
+}
+
+.test-result dd {
+  margin: 0;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ------------------------------------------------------------------ toggles --- */
+
+.toggle-list {
+  margin-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+  cursor: pointer;
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.toggle-row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-row strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toggle-row small {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #d8e0ec;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.switch:checked {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+}
+
+.switch:checked::after {
+  transform: translateX(18px);
+}
+
+/* -------------------------------------------------------------------- logs --- */
+
+.log-view {
+  margin: 10px 0 0;
+  max-height: 300px;
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0b1220;
+  color: #cbd5e1;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-view:empty {
+  color: #64748b;
+}
+
+.btn.small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* ------------------------------------------------------------------ footer --- */
+
+.page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+/* ------------------------------------------------------------------ modal --- */
+
+.modal {
+  align-items: center;
+}
+
+.modal-sheet {
+  width: min(520px, calc(100% - 32px));
+  max-height: 82vh;
+  border-radius: 16px;
+}
+
+.modal-body {
+  padding-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 14px 40px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions .btn.ghost {
+    margin-left: 0;
+  }
+
+  .page-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
