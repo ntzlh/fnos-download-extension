@@ -26,7 +26,7 @@
 
 ### 方式一：加载已解压的扩展（推荐）
 
-1. 解压 `fnos-download-extension-v1.0.0.zip`（或直接使用本目录）
+1. 从 [Releases](https://github.com/ntzlh/fnos-download-extension/releases/latest) 下载最新的 `fnos-download-extension-v*.zip`，或直接使用本目录
 2. 打开 Chrome，地址栏输入 `chrome://extensions`
 3. 右上角打开「开发者模式」
 4. 点「加载已解压的扩展程序」，选择包含 `manifest.json` 的文件夹
@@ -113,7 +113,7 @@
 ## 开发
 
 ```bash
-npm install          # 仅测试需要（ws）
+npm ci               # 仅测试需要（ws）
 npm test             # 协议 + 后台消息流测试（使用内置 mock fnOS）
 npm run package      # 生成 dist/fnos-download-extension-v1.0.0.zip
 python3 tools/make_icons.py   # 重新生成图标

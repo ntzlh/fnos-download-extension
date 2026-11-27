@@ -14,5 +14,13 @@
   "license": "MIT",
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntzlh/fnos-download-extension.git"
+  },
+  "homepage": "https://github.com/ntzlh/fnos-download-extension#readme",
+  "bugs": {
+    "url": "https://github.com/ntzlh/fnos-download-extension/issues"
   }
 }
